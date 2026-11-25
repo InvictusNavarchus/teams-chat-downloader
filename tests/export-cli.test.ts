@@ -125,6 +125,7 @@ async function fixture({
       historyGate,
       cancelHistory = false,
       cancelImage = false,
+      skipImages = "",
     }: {
       chats?: unknown[];
       directoryStatus?: number;
@@ -139,6 +140,7 @@ async function fixture({
       historyGate?: string;
       cancelHistory?: boolean;
       cancelImage?: boolean;
+      skipImages?: string;
     } = {},
   ) {
     await writeFile(
@@ -186,6 +188,7 @@ async function fixture({
           EXPORT_FIXTURES: responses,
           XDG_STATE_HOME: join(dir, "state"),
           XDG_CACHE_HOME: join(dir, "cache"),
+          TEAMS_COLLECT_SKIP_IMAGES: skipImages,
           TZ: "Asia/Jakarta",
         },
         stdout: "pipe",
@@ -333,6 +336,61 @@ test("batch image collection continues to the next chat after an image failure",
     { chatId: "a", saved: 1, failed: 0 },
     { chatId: "b", alreadyDownloaded: 1, saved: 0, failed: 0 },
   ]);
+});
+
+test("configured batch image exclusions keep collecting history and allow a manual download", async () => {
+  const f = await fixture({ media: true });
+  const now = Date.parse("2026-11-11T03:00:00Z");
+  for (const [chat, object] of [
+    ["a", "fixture-image"],
+    ["b", "second-image"],
+  ] as const) {
+    const seeded = await f.run(["--chat", chat, "--last", "1d"], {
+      command: "collect",
+      expectedChat: chat,
+      messages: [imageMessage("image", object)],
+      now: chat === "a" ? now - 1000 : now,
+    });
+    expect(seeded.code).toBe(0);
+  }
+
+  const skipImages = " , a , A, a, B,";
+  const batch = await f.run(["--all-chats", "--images"], {
+    command: "collect",
+    expectedChat: "a",
+    imageStatuses: { "fixture-image": 403 },
+    skipImages,
+  });
+  expect(batch.code).toBe(0);
+  const skipped =
+    '[images] Chat 1/2: "a" skipped by TEAMS_COLLECT_SKIP_IMAGES.';
+  expect(batch.stdout).toContain(skipped);
+  expect(batch.stdout).toContain("media: 1");
+  const summary = await readSummary(batch.stdout);
+  expect(summary.chats).toMatchObject([
+    { chatId: "a", completedWindows: 1 },
+    { chatId: "b", completedWindows: 0 },
+  ]);
+  expect(summary.images).toMatchObject([
+    { chatId: "b", downloaded: 1, failed: 0 },
+  ]);
+  const logs = await readdir(`${summary.database}.logs`);
+  const contents = await Promise.all(
+    logs.map((file) =>
+      readFile(join(`${summary.database}.logs`, file), "utf8"),
+    ),
+  );
+  expect(contents.some((log) => log.includes(skipped))).toBe(true);
+
+  const manual = await f.run(["--chat", "a"], {
+    command: "images",
+    skipImages,
+  });
+  expect(manual.code).toBe(0);
+  expect(await readSummary(manual.stdout)).toMatchObject({
+    downloaded: 1,
+    failed: 0,
+  });
 });
 
 test("single-chat image collection excludes other saved chats", async () => {

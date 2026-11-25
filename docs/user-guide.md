@@ -172,6 +172,14 @@ teams collect --chat-label 'Project Alpha' --images
 
 Image downloading is opt-in; omitting `--images` collects history and source references only. After all selected history succeeds (including automatic database backups), the CLI runs the existing image downloader sequentially for those exact resolved chat IDs. It handles pending references across their entire saved history, not only the requested history dates. Images shared by chats are downloaded once and verified on reuse. Each image phase acquires its own database reservation after the history reservation is released. The same invocation log records history and image progress, final per-chat image results, and any failure/cancellation; `--no-log` covers both phases.
 
+To skip image downloads for specific chats during `collect --all-chats --images`, copy their raw IDs from `teams status` or `teams chats` and set `TEAMS_COLLECT_SKIP_IMAGES`. Use a comma-separated list. IDs are matched exactly after trimming surrounding whitespace.
+
+```dotenv
+TEAMS_COLLECT_SKIP_IMAGES='19:first-chat@thread.v2,19:second-chat@thread.v2'
+```
+
+Add the setting to `.env.teams` for `bun run teams`, or export it in the environment for the linked `teams` command. The batch still collects history and indexes image references for those chats. It reports each skip in the terminal and invocation log and leaves saved image files and records available. Standalone `images`, single-chat `collect --images`, and `download` can still download images for those chats.
+
 History must finish before images start. Individual image failures leave later images and chats eligible for processing. The final per-chat results report saved and failed counts, and any failed downloads cause exit status 1. Storage errors stop the queue, and cancellation stops it with exit status 130. Both preserve completed history and image checkpoints. Rerun `collect --images` to reuse history coverage and resume pending images, or use `images` alone. No archive is published in either case. Use `images --refresh-media` for deliberate revalidation. `export` remains an independent offline step and copies the saved image files into its portable bundle. Database backups contain only SQLite, so back up the adjacent media directory separately.
 
 ```sh

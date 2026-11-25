@@ -20,6 +20,7 @@ import {
   commandDefaults,
   collectionBackupSuffix,
   collectionLogSuffix,
+  configuredImageExclusions,
   defaultOutputFormat,
   defaultPageDelay,
   loginTimeout,
@@ -555,13 +556,19 @@ export async function runCli(argv = process.argv): Promise<number> {
           "[collect] History collection complete; downloading pending images.",
         );
         const selected = "chats" in result ? result.chats : [result];
+        const excluded = options.allChats
+          ? configuredImageExclusions()
+          : undefined;
         const images = [];
         const unavailableOrigins = new Map<string, ImageResponseError>();
         for (const [index, chat] of selected.entries()) {
           controller.signal.throwIfAborted();
-          output(
-            `[images] Chat ${index + 1}/${selected.length}: ${JSON.stringify(chat.chatId)}`,
-          );
+          const chatProgress = `[images] Chat ${index + 1}/${selected.length}: ${JSON.stringify(chat.chatId)}`;
+          if (excluded?.has(chat.chatId)) {
+            output(`${chatProgress} skipped by TEAMS_COLLECT_SKIP_IMAGES.`);
+            continue;
+          }
+          output(chatProgress);
           const media = await downloadDatabaseMedia(
             {
               db: options.db,

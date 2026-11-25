@@ -83,6 +83,8 @@ Reuse `--db <file>` on collection, image, and export commands if you originally 
 
 `collect --images` downloads pending images across the selected chats’ saved history, including older pending references. History must finish before images start. If an individual image fails, the queue continues through later images and chats, then reports the failures and exits with status 1. Rerun the command to retry failed images and skip verified files. Collection never creates JSON or Markdown bundles.
 
+For `collect --all-chats --images`, set `TEAMS_COLLECT_SKIP_IMAGES` to a comma-separated list of raw chat IDs to collect those chats’ history without downloading their images. Set it in `.env.teams` for `bun run teams`, or in the environment for the linked `teams` command. Use `teams images --chat-label '<label>'` to download a skipped chat’s images manually.
+
 `export --all-chats --last 5d` writes JSON, Markdown, and saved images to each chat’s daily folders. It checks all chats’ coverage and folder-name conflicts before publishing. To download missing images first, use `collect --all-chats --images` or `images`; export itself stays offline.
 
 Collection makes automatic verified database backups in `<database>.backups/`, hourly between completed intervals and on clean completion. Use `--backup-dir` to change the location or `--no-backup` to disable them. Backups snapshot only `history.sqlite` (not `<database>.media/`) and are not automatically pruned. Keep the live database and adjacent `<database>.media/` directory together, and back up `<database>.media/` separately. See [backup and restoration](docs/user-guide.md#back-up-and-restore-collections).

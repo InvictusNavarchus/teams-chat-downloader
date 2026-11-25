@@ -26,6 +26,16 @@ export function configuredDataDirectory(): string | undefined {
   return directory ? resolve(directory) : undefined;
 }
 
+export function configuredImageExclusions(): ReadonlySet<string> {
+  const configured = process.env.TEAMS_COLLECT_SKIP_IMAGES ?? "";
+  return new Set(
+    configured
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean),
+  );
+}
+
 export function defaultExportRoot(): string {
   const directory = configuredDataDirectory();
   return directory === undefined ? "exports" : join(directory, "exports");
