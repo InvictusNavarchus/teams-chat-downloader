@@ -2,8 +2,8 @@ import { afterEach, expect, test } from "bun:test";
 import {
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   symlink,
   writeFile,
@@ -11,8 +11,8 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { convertAllArchives } from "../src/convert-all.ts";
 import { resolveBatchConvertOptions } from "../src/command-validation.ts";
+import { convertAllArchives } from "../src/convert-all.ts";
 import { archive } from "./fixtures/archive.ts";
 
 const directories: string[] = [];

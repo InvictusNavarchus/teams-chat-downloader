@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import TurndownService from "turndown";
-import { isHtmlMessage, type Archive, type Message } from "./archive.ts";
+import { type Archive, isHtmlMessage, type Message } from "./archive.ts";
 import { teamsEmojiText } from "./teams-emoji.ts";
 
 type Turn = {

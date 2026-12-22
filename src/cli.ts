@@ -2,45 +2,9 @@
 import { lstat } from "node:fs/promises";
 import { resolve } from "node:path";
 import { cac } from "cac";
-import { configureCliHelp } from "./cli-help.ts";
 import { downloadArchiveMedia } from "./archive-media.ts";
-import {
-  resolveBatchConvertOptions,
-  resolveChatsOptions,
-  resolveCollectOptions,
-  resolveDownloadOptions,
-  resolveDatabaseExportOptions,
-  resolveDatabaseMediaOptions,
-  resolveConvertOptions,
-  resolveLoginOptions,
-  resolveMediaOptions,
-  resolveStatusOptions,
-} from "./command-validation.ts";
-import {
-  commandDefaults,
-  collectionBackupSuffix,
-  collectionLogSuffix,
-  configuredImageExclusions,
-  defaultOutputFormat,
-  defaultPageDelay,
-  loginTimeout,
-} from "./config.ts";
-import { convertAllArchives } from "./convert-all.ts";
-import { convertArchive } from "./convert.ts";
-import { openCollectionLog, writeCommandContext } from "./collection-log.ts";
-import {
-  defaultCollectionPath,
-  findDefaultCollection,
-} from "./collection-path.ts";
-import { downloadChat } from "./download.ts";
-import {
-  collectChats,
-  collectHistory,
-  type CollectionEvent,
-} from "./collect.ts";
-import { exportDatabase, exportSavedChats } from "./database-export.ts";
-import { downloadDatabaseMedia } from "./database-media.ts";
-import { loadCredentials } from "./credentials.ts";
+import { chatTable, statusTable } from "./chat-table.ts";
+import { configureCliHelp } from "./cli-help.ts";
 import {
   type ChatNames,
   collectionSummary,
@@ -48,11 +12,47 @@ import {
   imagesSummary,
   savedChatsExportSummary,
 } from "./cli-summary.ts";
-import { chatTable, statusTable } from "./chat-table.ts";
+import {
+  type CollectionEvent,
+  collectChats,
+  collectHistory,
+} from "./collect.ts";
+import { openCollectionLog, writeCommandContext } from "./collection-log.ts";
+import {
+  defaultCollectionPath,
+  findDefaultCollection,
+} from "./collection-path.ts";
+import {
+  resolveBatchConvertOptions,
+  resolveChatsOptions,
+  resolveCollectOptions,
+  resolveConvertOptions,
+  resolveDatabaseExportOptions,
+  resolveDatabaseMediaOptions,
+  resolveDownloadOptions,
+  resolveLoginOptions,
+  resolveMediaOptions,
+  resolveStatusOptions,
+} from "./command-validation.ts";
+import {
+  collectionBackupSuffix,
+  collectionLogSuffix,
+  commandDefaults,
+  configuredImageExclusions,
+  defaultOutputFormat,
+  defaultPageDelay,
+  loginTimeout,
+} from "./config.ts";
+import { convertArchive } from "./convert.ts";
+import { convertAllArchives } from "./convert-all.ts";
+import { loadCredentials } from "./credentials.ts";
+import { exportDatabase, exportSavedChats } from "./database-export.ts";
+import { downloadDatabaseMedia } from "./database-media.ts";
+import { downloadChat } from "./download.ts";
 import { AppError, errorMessage } from "./errors.ts";
-import { HistoryStore } from "./history-store.ts";
 import type { ExportProgressEvent } from "./export.ts";
-import { createHttp, requestStats, type ImageResponseError } from "./http.ts";
+import { HistoryStore } from "./history-store.ts";
+import { createHttp, type ImageResponseError, requestStats } from "./http.ts";
 import type { MediaProgress } from "./media.ts";
 import { writeChatList } from "./output.ts";
 import { historyProgress, listChats } from "./teams.ts";

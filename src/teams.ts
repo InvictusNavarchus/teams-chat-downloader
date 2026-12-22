@@ -7,7 +7,7 @@ import type { Credentials } from "./credentials.ts";
 import { assertWindow, type Window } from "./date-window.ts";
 import { AppError, validationError } from "./errors.ts";
 import type { Http } from "./http.ts";
-import { resolveChatNames, type ProfileOptions } from "./profiles.ts";
+import { type ProfileOptions, resolveChatNames } from "./profiles.ts";
 
 const view =
   "msnp24Equivalent|supportsMessageProperties|supportsExtendedHistory";

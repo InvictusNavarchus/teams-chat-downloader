@@ -2,8 +2,8 @@ import { afterEach, expect, test } from "bun:test";
 import {
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   symlink,
   writeFile,

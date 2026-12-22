@@ -1,11 +1,11 @@
-import { afterEach, expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
+import { afterEach, expect, test } from "bun:test";
 import {
   chmod,
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   symlink,
@@ -14,9 +14,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readArchive } from "../src/archive.ts";
 import {
+  type CollectionEvent,
   collectChats,
   collectHistory,
-  type CollectionEvent,
 } from "../src/collect.ts";
 import {
   resolveCollectOptions,

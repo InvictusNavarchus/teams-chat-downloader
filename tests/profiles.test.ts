@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Credentials } from "../src/credentials.ts";
-import { createHttp, requestStats, type Fetch } from "../src/http.ts";
+import { createHttp, type Fetch, requestStats } from "../src/http.ts";
 import { defaultProfileCachePath, resolveChatNames } from "../src/profiles.ts";
 import { listChats } from "../src/teams.ts";
 

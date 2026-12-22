@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { z } from "zod";
 import { readArchive } from "./archive.ts";
+import type { MediaOptions } from "./command-validation.ts";
 import { markdownPath } from "./convert.ts";
 import type { Credentials } from "./credentials.ts";
 import { AppError } from "./errors.ts";
@@ -13,7 +14,6 @@ import {
   mediaDirectory,
   readStoredImage,
 } from "./media.ts";
-import type { MediaOptions } from "./command-validation.ts";
 import { updateExport, updateMarkdown, withArchiveLock } from "./output.ts";
 
 const countsSchema = z.looseObject({

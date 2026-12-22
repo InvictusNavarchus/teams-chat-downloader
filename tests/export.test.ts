@@ -3,18 +3,18 @@ import { writeFileSync } from "node:fs";
 import {
   chmod,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadCredentials } from "../src/credentials.ts";
+import { resolveExportOptions } from "../src/command-validation.ts";
 import { convertArchive } from "../src/convert.ts";
+import { loadCredentials } from "../src/credentials.ts";
 import { exportChat } from "../src/export.ts";
 import { createHttp, requestStats } from "../src/http.ts";
-import { resolveExportOptions } from "../src/command-validation.ts";
 import { writeExport } from "../src/output.ts";
 import { historyProgress } from "../src/teams.ts";
 

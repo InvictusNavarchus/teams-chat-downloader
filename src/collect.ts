@@ -1,6 +1,6 @@
 import { setTimeout as wait } from "node:timers/promises";
 import { selectChatByLabel } from "./chat-selection.ts";
-import { CollectionBackups, type BackupEvent } from "./collection-backup.ts";
+import { type BackupEvent, CollectionBackups } from "./collection-backup.ts";
 import type { CollectOptions } from "./command-validation.ts";
 import { collectionWindowMs } from "./config.ts";
 import type { Credentials } from "./credentials.ts";
@@ -9,11 +9,11 @@ import { AppError, errorMessage } from "./errors.ts";
 import { HistoryStore, reserveCollection } from "./history-store.ts";
 import type { Http, RequestStats } from "./http.ts";
 import {
+  type HistoryPageProgress,
+  type HistoryProgress,
   historyProgress,
   listChats,
   readHistory,
-  type HistoryPageProgress,
-  type HistoryProgress,
 } from "./teams.ts";
 
 export type CollectionEvent =

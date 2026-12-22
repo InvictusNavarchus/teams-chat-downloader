@@ -4,8 +4,8 @@ import { EventEmitter } from "node:events";
 import {
   chmod,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   writeFile,
@@ -17,15 +17,15 @@ import type {
   Response as BrowserResponse,
 } from "playwright-core";
 import {
-  resolveLoginOptions,
   type LoginOptions,
+  resolveLoginOptions,
 } from "../src/command-validation.ts";
 import {
   defaultCredentialsPath,
   loadCredentials,
   saveCredentials,
 } from "../src/credentials.ts";
-import { requestStats, type Fetch } from "../src/http.ts";
+import { type Fetch, requestStats } from "../src/http.ts";
 import { login, loginLaunchOptions } from "../src/login.ts";
 
 const history = "history-secret";

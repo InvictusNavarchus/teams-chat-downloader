@@ -1,6 +1,6 @@
 import { mkdir, rm, rmdir, unlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { readArchive, type Archive } from "./archive.ts";
+import { type Archive, readArchive } from "./archive.ts";
 import {
   downloadArchiveMedia,
   downloadLockedArchiveMedia,
@@ -9,15 +9,15 @@ import {
   assertSelectableChatLabel,
   selectChatByLabel,
 } from "./chat-selection.ts";
-import { prepareDailyDirectory, assertDailyArchive } from "./daily-export.ts";
+import type { ExportOptions } from "./command-validation.ts";
 import { convertArchive } from "./convert.ts";
 import type { Credentials } from "./credentials.ts";
+import { assertDailyArchive, prepareDailyDirectory } from "./daily-export.ts";
 import { AppError } from "./errors.ts";
 import { defaultExportDirectory } from "./export-path.ts";
 import type { Http, RequestStats } from "./http.ts";
-import type { MediaItemProgress } from "./media.ts";
 import { renderMarkdown } from "./markdown.ts";
-import type { ExportOptions } from "./command-validation.ts";
+import type { MediaItemProgress } from "./media.ts";
 import {
   checkOutput,
   updateExport,

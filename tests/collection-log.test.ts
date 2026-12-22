@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import {
-  mkdtempSync,
-  mkdirSync,
   chmodSync,
-  realpathSync,
+  mkdirSync,
+  mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   statSync,
   symlinkSync,

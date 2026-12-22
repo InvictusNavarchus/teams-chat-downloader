@@ -5,18 +5,18 @@ import type { DatabaseMediaOptions } from "./command-validation.ts";
 import type { Credentials } from "./credentials.ts";
 import { AppError, errorMessage } from "./errors.ts";
 import {
-  HistoryStore,
   collectionMediaDirectory,
+  HistoryStore,
   reserveCollection,
   storedImageDescriptor,
 } from "./history-store.ts";
 import type { Http, ImageResponseError } from "./http.ts";
 import {
   downloadImages,
-  imageSourceUrl,
   IncompleteImageDownload,
-  readStoredImage,
+  imageSourceUrl,
   type MediaProgress,
+  readStoredImage,
 } from "./media.ts";
 
 export async function downloadDatabaseMedia(

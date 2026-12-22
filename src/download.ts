@@ -1,14 +1,14 @@
+import { type CollectionEvent, collectHistory } from "./collect.ts";
 import type { DownloadOptions } from "./command-validation.ts";
-import { collectHistory, type CollectionEvent } from "./collect.ts";
 import type { Credentials } from "./credentials.ts";
-import { downloadDatabaseMedia } from "./database-media.ts";
 import { exportDatabase } from "./database-export.ts";
+import { downloadDatabaseMedia } from "./database-media.ts";
+import { AppError, errorMessage } from "./errors.ts";
 import { defaultExportDirectory } from "./export-path.ts";
 import { HistoryStore } from "./history-store.ts";
 import type { Http, RequestStats } from "./http.ts";
-import type { HistoryProgress } from "./teams.ts";
 import { checkOutput } from "./output.ts";
-import { AppError, errorMessage } from "./errors.ts";
+import type { HistoryProgress } from "./teams.ts";
 
 export async function downloadChat(
   options: DownloadOptions,

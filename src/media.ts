@@ -11,15 +11,15 @@ import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { z } from "zod";
 import {
-  isHtmlMessage,
-  downloadedMediaSchema,
   type ArchiveImage,
   type DownloadedMedia,
+  downloadedMediaSchema,
+  isHtmlMessage,
   type Message,
 } from "./archive.ts";
 import type { Credentials } from "./credentials.ts";
 import { AppError } from "./errors.ts";
-import { ImageResponseError, type Http } from "./http.ts";
+import { type Http, ImageResponseError } from "./http.ts";
 import { teamsEmojiText } from "./teams-emoji.ts";
 
 export const mediaOrigins = [

@@ -11,9 +11,9 @@ import {
 import { selectChatByLabel } from "./chat-selection.ts";
 import { assertWindow, type Window } from "./date-window.ts";
 import { AppError } from "./errors.ts";
-import { requestStats, type RequestStats } from "./http.ts";
-import type { HistoryProgress } from "./teams.ts";
+import { type RequestStats, requestStats } from "./http.ts";
 import { messageImageReferences } from "./media.ts";
+import type { HistoryProgress } from "./teams.ts";
 
 type Coverage = { from_ms: number; to_ms: number; completed_at: string };
 type Payload = { payload_json: string };

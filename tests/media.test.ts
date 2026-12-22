@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import {
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   writeFile,
@@ -13,10 +13,11 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import type { Message } from "../src/archive.ts";
 import { readArchive } from "../src/archive.ts";
+import { resolveExportOptions } from "../src/command-validation.ts";
 import { convertArchive } from "../src/convert.ts";
 import type { Credentials } from "../src/credentials.ts";
 import { exportChat } from "../src/export.ts";
-import { createHttp, requestStats, type Fetch } from "../src/http.ts";
+import { createHttp, type Fetch, requestStats } from "../src/http.ts";
 import {
   defaultMediaCache,
   downloadImages,
@@ -25,7 +26,6 @@ import {
   mediaDirectory,
   messageImageReferences,
 } from "../src/media.ts";
-import { resolveExportOptions } from "../src/command-validation.ts";
 import { historyProgress } from "../src/teams.ts";
 
 const png = Buffer.from(

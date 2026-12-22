@@ -2,24 +2,24 @@ import { afterEach, expect, test } from "bun:test";
 import {
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   symlink,
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { type Message, readArchive } from "../src/archive.ts";
 import { downloadArchiveMedia } from "../src/archive-media.ts";
-import { readArchive, type Message } from "../src/archive.ts";
-import { convertArchive } from "../src/convert.ts";
-import type { Credentials } from "../src/credentials.ts";
-import { exportChat } from "../src/export.ts";
-import { createHttp, requestStats, type Fetch } from "../src/http.ts";
 import {
   resolveExportOptions,
   resolveMediaOptions,
 } from "../src/command-validation.ts";
+import { convertArchive } from "../src/convert.ts";
+import type { Credentials } from "../src/credentials.ts";
+import { exportChat } from "../src/export.ts";
+import { createHttp, type Fetch, requestStats } from "../src/http.ts";
 import { updateExport, writeExport } from "../src/output.ts";
 import { historyProgress } from "../src/teams.ts";
 import { archive } from "./fixtures/archive.ts";

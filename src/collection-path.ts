@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdir, lstat } from "node:fs/promises";
+import { lstat, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { configuredDataDirectory } from "./config.ts";
 import { defaultCredentialsPath } from "./credentials.ts";

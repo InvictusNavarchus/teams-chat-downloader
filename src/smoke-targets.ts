@@ -7,8 +7,8 @@ import {
   type Message,
   readArchive,
 } from "./archive.ts";
-import { imageSourceUrl } from "./media.ts";
 import { exportArchiveCandidates } from "./export-discovery.ts";
+import { imageSourceUrl } from "./media.ts";
 
 function participantMri(source: unknown): string | undefined {
   if (typeof source !== "string") return;

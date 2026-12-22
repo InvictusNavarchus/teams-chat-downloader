@@ -3,7 +3,7 @@ import { mkdir, stat } from "node:fs/promises";
 import type { BrowserContext, BrowserType, Response } from "playwright-core";
 import { z } from "zod";
 import type { LoginOptions } from "./command-validation.ts";
-import { saveCredentials, type Credentials } from "./credentials.ts";
+import { type Credentials, saveCredentials } from "./credentials.ts";
 import { AppError, validationError } from "./errors.ts";
 import { createHttp, type Fetch, type RequestStats } from "./http.ts";
 import { imageUrl, mediaOrigins } from "./media.ts";

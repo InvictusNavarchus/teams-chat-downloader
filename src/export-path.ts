@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import dayjs from "dayjs";
+import type { ExportOptions } from "./command-validation.ts";
 import { defaultExportRoot } from "./config.ts";
 import { AppError } from "./errors.ts";
-import type { ExportOptions } from "./command-validation.ts";
 
 export function defaultExportDirectory(
   options: Pick<ExportOptions, "chat" | "last" | "since" | "window">,

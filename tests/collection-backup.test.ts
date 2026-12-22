@@ -1,12 +1,12 @@
-import { afterEach, expect, spyOn, test } from "bun:test";
 import { Database } from "bun:sqlite";
+import { afterEach, expect, spyOn, test } from "bun:test";
 import { createHash } from "node:crypto";
 import {
   cp,
   mkdir,
   mkdtemp,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   symlink,
@@ -14,12 +14,12 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { collectHistory } from "../src/collect.ts";
 import {
+  type BackupEvent,
   backupLockedCollection,
   CollectionBackups,
-  type BackupEvent,
 } from "../src/collection-backup.ts";
-import { collectHistory } from "../src/collect.ts";
 import {
   resolveCollectOptions,
   resolveDatabaseExportOptions,
@@ -30,8 +30,8 @@ import {
 } from "../src/config.ts";
 import { exportDatabase } from "../src/database-export.ts";
 import {
-  HistoryStore,
   collectionMediaDirectory,
+  HistoryStore,
   reserveCollection,
 } from "../src/history-store.ts";
 import { createHttp, requestStats } from "../src/http.ts";
