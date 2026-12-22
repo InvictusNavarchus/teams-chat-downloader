@@ -13,7 +13,10 @@ import {
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { collectionBackupIntervalMs } from "./config.ts";
 import { AppError } from "./errors.ts";
-import { collectionMediaDirectory, HistoryStore } from "./history-store.ts";
+import {
+  collectionMediaDirectory,
+  type HistoryStore,
+} from "./history-store.ts";
 
 async function privateDirectory(path: string): Promise<void> {
   const parent = dirname(path);

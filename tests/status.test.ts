@@ -128,7 +128,7 @@ test("status table lists labels, ranges and next steps", () => {
   expect(lines[1]).toStartWith("(no saved label)  0         all history to ");
   expect(lines[1]).toEndWith("19:quiet");
   expect(lines[2]).toMatch(
-    /^Project Alpha     1,234     2026-1[01]-\d\d to 2026-11-\d\d \d\d:\d\d   1     2              19:alpha$/,
+    /^Project Alpha {5}1,234 {5}2026-1[01]-\d\d to 2026-11-\d\d \d\d:\d\d {3}1 {5}2 {14}19:alpha$/,
   );
   expect(lines.slice(3)).toEqual([
     "",
@@ -255,7 +255,7 @@ test("older databases without an image index report image counts as unknown", ()
     "/data/history.sqlite",
     { imagesIndexed: false },
   );
-  expect(lines[1]).toMatch(/  \?  +19:alpha$/);
+  expect(lines[1]).toMatch(/ {2}\? {2,}19:alpha$/);
   expect(lines.at(-1)).toBe(
     "Images are not indexed in this older database yet; run teams images once to index and download them.",
   );

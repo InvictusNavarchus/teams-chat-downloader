@@ -221,7 +221,7 @@ test("downloads directly from SQLite, survives cache deletion, and exports porta
     status: "complete",
   });
   expect(stats.total).toBe(1);
-  let store = await HistoryStore.open(f.db);
+  const store = await HistoryStore.open(f.db);
   const image = store.images()[0]!;
   expect(image.status).toBe("complete");
   expect(
