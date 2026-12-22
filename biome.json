@@ -7,10 +7,5 @@
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
-  },
-  "markdown": {
-    "formatter": {
-      "enabled": false
-    }
   }
 }
