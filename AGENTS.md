@@ -231,6 +231,10 @@ bun run typecheck
 
 # Code formatting (Biome)
 bun run format
+
+# Formatting, lint and import order (Biome)
+bun run check
+bun run check:fix
 ```
 
 ### Collection execution logs
