@@ -6,10 +6,10 @@
 
 These guides describe implemented behavior:
 
-| Guide                                          | What you will find                                                                                  |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Guide                                          | What you will find                                                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [User guide](user-guide.md)                    | Unified download/collect/export workflow, account collections, backups, images, conversion, and recovery |
-| [Development and verification](development.md) | Contributor setup, offline checks, and the opt-in live smoke test                                   |
+| [Development and verification](development.md) | Contributor setup, offline checks, and the opt-in live smoke test                                        |
 
 For a first export, start with the [quick start](../README.md#quick-start). For exact command options, run `bun run teams <command> --help`.
 

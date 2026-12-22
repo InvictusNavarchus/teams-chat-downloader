@@ -37,11 +37,11 @@ The linked command runs current source from this checkout and requires its depen
 
 ## One collection workflow
 
-| Command | Purpose |
-| --- | --- |
-| `collect` | Collect missing history, optionally with `--images`, without exporting |
-| `images` | Download or repair images referenced by saved history |
-| `export` | Create JSON/Markdown from saved history, completely offline |
+| Command    | Purpose                                                                   |
+| ---------- | ------------------------------------------------------------------------- |
+| `collect`  | Collect missing history, optionally with `--images`, without exporting    |
+| `images`   | Download or repair images referenced by saved history                     |
+| `export`   | Create JSON/Markdown from saved history, completely offline               |
 | `download` | Single-chat shortcut: collect, download images, and export in one command |
 
 All four accept `--db <file>`. With neither `--db` nor `TEAMS_DATA_DIR` set, online commands use an account-specific database under `$XDG_STATE_HOME/teams-chat-download/collections/` (default `~/.local/state/teams-chat-download/collections/`). Offline `export` discovers a single default collection without credentials. If several accounts have collections, specify `--db`.

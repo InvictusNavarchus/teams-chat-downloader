@@ -306,12 +306,12 @@ Investigated **2026-11-11** against Teams Free with a personal Microsoft account
 
 **Verified controls:** with the browser closed, the normal Bun HTTP client used the same saved credential pair for `GET /api/mt/beta/users/me/`, varying request overlap and the `forceRefresh` query parameter:
 
-| Request pattern | Observed result |
-| --- | --- |
-| Five sequential requests with `forceRefresh=true` | All HTTP 200 |
-| Four pairs of overlapping requests with `forceRefresh=true` | Each pair returned one HTTP 200 and one HTTP 409 |
-| Three pairs of overlapping requests with `forceRefresh=false` | All six requests returned HTTP 200 |
-| One overlapping forced/non-forced pair | Both HTTP 200 |
+| Request pattern                                               | Observed result                                  |
+| ------------------------------------------------------------- | ------------------------------------------------ |
+| Five sequential requests with `forceRefresh=true`             | All HTTP 200                                     |
+| Four pairs of overlapping requests with `forceRefresh=true`   | Each pair returned one HTTP 200 and one HTTP 409 |
+| Three pairs of overlapping requests with `forceRefresh=false` | All six requests returned HTTP 200               |
+| One overlapping forced/non-forced pair                        | Both HTTP 200                                    |
 
 Successful responses identified the expected account. Minimal authenticated requests succeeded without browser cookies or additional browser headers. Response headers reported `no-cache, no-store` and `CONFIG_NOCACHE`.
 
@@ -323,18 +323,18 @@ Successful responses identified the expected account. Minimal authenticated requ
 
 ## 3. Corrections that must survive into implementation
 
-| Earlier assumption or suggestion                             | Current conclusion                                                                                                                         |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Browser automation might be required throughout export       | Plain HTTP history, listing, and sample media reads succeeded with captured credentials                                                    |
-| A cookie-only `401` means the browser must download history  | The missing explicit history header explained that failure                                                                                 |
-| All older exports must walk backward from current history    | Date-bounded first requests can seek directly into older history                                                                           |
-| `--from` and `--to` would only filter output locally         | They can bound server-side history requests efficiently                                                                                    |
-| The returned next-page URL can always be followed unchanged  | Its omitted `endTime` broke bounded pagination; preserve bounds explicitly                                                                 |
-| Message array order is sufficient for chronological stopping | The sampled latest array was not monotonic by arrival time                                                                                 |
-| Every one-to-one chat has a usable title                     | Eight listed one-to-one chats had empty titles; names need lookup                                                                          |
-| Message credentials alone establish image support            | A separate media cookie was needed in the successful image test                                                                            |
-| Every startup warning should be suppressed                   | Keep intentional automation defaults unless a demonstrated problem justifies changing them; enable the browser security sandbox separately |
-| Successful browser capture makes another forced profile refresh harmless | Concurrent forced self-profile refreshes can conflict; login verifies identity with `forceRefresh=false` (E21) |
+| Earlier assumption or suggestion                                         | Current conclusion                                                                                                                         |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Browser automation might be required throughout export                   | Plain HTTP history, listing, and sample media reads succeeded with captured credentials                                                    |
+| A cookie-only `401` means the browser must download history              | The missing explicit history header explained that failure                                                                                 |
+| All older exports must walk backward from current history                | Date-bounded first requests can seek directly into older history                                                                           |
+| `--from` and `--to` would only filter output locally                     | They can bound server-side history requests efficiently                                                                                    |
+| The returned next-page URL can always be followed unchanged              | Its omitted `endTime` broke bounded pagination; preserve bounds explicitly                                                                 |
+| Message array order is sufficient for chronological stopping             | The sampled latest array was not monotonic by arrival time                                                                                 |
+| Every one-to-one chat has a usable title                                 | Eight listed one-to-one chats had empty titles; names need lookup                                                                          |
+| Message credentials alone establish image support                        | A separate media cookie was needed in the successful image test                                                                            |
+| Every startup warning should be suppressed                               | Keep intentional automation defaults unless a demonstrated problem justifies changing them; enable the browser security sandbox separately |
+| Successful browser capture makes another forced profile refresh harmless | Concurrent forced self-profile refreshes can conflict; login verifies identity with `forceRefresh=false` (E21)                             |
 
 ## 4. What has not been established
 

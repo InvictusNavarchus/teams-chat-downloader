@@ -33,14 +33,14 @@ Daily mode rejects `--out` and explicit bounds, splits at local calendar midnigh
 
 ## Schema version 3
 
-| Table | Stored fields |
-| --- | --- |
-| `collection_meta` | Singleton schema version and credential `account_id` |
-| `chats` | Raw `chat_id`, optional resolved `label` |
-| `messages` | `chat_id`, `message_id`, integer `arrival_ms`, complete `payload_json`, `unsupported_images` count |
-| `completed_windows` | `chat_id`, `from_ms`, `to_ms`, `completed_at`, `history_json`, `requests_json` |
-| `images` | Source-digest `key`, validated original `source_url`, pending/complete/failed `status`, `file_path`, `bytes`, `sha256`, `media_type`, `downloaded_at`, sanitized `last_error` |
-| `message_images` | Unique `(chat_id, message_id, image_key)` relationships |
+| Table               | Stored fields                                                                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `collection_meta`   | Singleton schema version and credential `account_id`                                                                                                                          |
+| `chats`             | Raw `chat_id`, optional resolved `label`                                                                                                                                      |
+| `messages`          | `chat_id`, `message_id`, integer `arrival_ms`, complete `payload_json`, `unsupported_images` count                                                                            |
+| `completed_windows` | `chat_id`, `from_ms`, `to_ms`, `completed_at`, `history_json`, `requests_json`                                                                                                |
+| `images`            | Source-digest `key`, validated original `source_url`, pending/complete/failed `status`, `file_path`, `bytes`, `sha256`, `media_type`, `downloaded_at`, sanitized `last_error` |
+| `message_images`    | Unique `(chat_id, message_id, image_key)` relationships                                                                                                                       |
 
 The messages primary key is `(chat_id, message_id)`; an index on `(chat_id, arrival_ms, message_id)` supports ordered range reads. Account isolation is at the database level: one file belongs to one exact account ID. Different chats may reuse IDs. SQLite JSON text retains nested/unknown Teams properties; extracted IDs/timestamps support indexing without replacing source fields. The original timestamp precision remains in the payload even though range indexing uses JavaScript millisecond precision, matching ordinary exports.
 

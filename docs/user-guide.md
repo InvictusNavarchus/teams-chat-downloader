@@ -93,12 +93,12 @@ Label selection requires a current directory lookup and any needed participant n
 
 `download` requires one date mode. `collect` accepts the same modes, or defaults to catching up saved history when date flags are omitted (`--all-history` explicitly backfills older history):
 
-| Option                                | Range                                                         |
-| ------------------------------------- | ------------------------------------------------------------- |
-| `--last 1d`                           | Today from local midnight through invocation time             |
-| `--last 7d`                           | Six days ago at local midnight through invocation time        |
-| `--since <date>`                      | The supplied date or instant through invocation time          |
-| `--from <date> --to <date>`           | The supplied start, inclusive, to the supplied end, exclusive |
+| Option                      | Range                                                         |
+| --------------------------- | ------------------------------------------------------------- |
+| `--last 1d`                 | Today from local midnight through invocation time             |
+| `--last 7d`                 | Six days ago at local midnight through invocation time        |
+| `--since <date>`            | The supplied date or instant through invocation time          |
+| `--from <date> --to <date>` | The supplied start, inclusive, to the supplied end, exclusive |
 
 `--last Nd` means calendar days, including today, rather than N × 24 hours. The machine's local timezone applies; set `TZ` to override it. `--since`, `--from`, and `--to` accept a calendar date such as `2026-11-01`, meaning local midnight in that same timezone, or a full timestamp with `Z` or a timezone offset and at most millisecond precision. Because `--to` is exclusive, `--from 2026-10-01 --to 2026-11-01` selects October. Commands print the resolved UTC range before any requests. Filtering uses the original message arrival time.
 
@@ -307,9 +307,9 @@ Commands print progress and request summaries to stdout; warnings and errors go 
 | Situation                             | Next step                                                                               |
 | ------------------------------------- | --------------------------------------------------------------------------------------- |
 | Credentials expired                   | Run `login`, then retry the original command.                                           |
-| Missing image credentials             | Run `login --wait-for-media`, then retry `media` or `images`.                         |
+| Missing image credentials             | Run `login --wait-for-media`, then retry `media` or `images`.                           |
 | Interrupted collection                | Rerun the collection command with the same database; completed intervals survive.       |
-| History download failed          | Retry download; completed database intervals remain saved.               |
+| History download failed               | Retry download; completed database intervals remain saved.                              |
 | JSON saved but Markdown failed        | Use `convert --out <new-path>`, or `media` to regenerate the sibling transcript.        |
 | Output folder already exists          | Choose a new snapshot destination. Only default daily exports refresh existing folders. |
 | Collection export has coverage gaps   | Collect the missing period or export a fully covered subrange.                          |
